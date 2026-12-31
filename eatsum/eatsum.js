@@ -1,6 +1,8 @@
 // Eat Sum web page. To announce the release, put the App Store address here.
 // (index.html also says "Coming to iPhone." for people without script: change it there too.)
 const APP_URL = '';
+// The payment link for tips. Empty: the page says nothing about tips. Only ever on this page, never privacy or support.
+const TIP_URL = '';
 
 // ---------- the app's own number code (src/number.js, copied; only "export" removed) ----------
 (() => {
@@ -202,6 +204,15 @@ $('again').addEventListener('click', () => {
   $('status').textContent = `The day starts over. ${show(true)}`;
   document.querySelector('.chip').focus();
 });
+
+if (TIP_URL) {
+  const p = document.createElement('p'), a = document.createElement('a');
+  p.textContent = 'If it earns a place on your phone, you can tip the person who made it.';
+  a.className = 'tip';
+  a.href = TIP_URL;
+  a.textContent = 'Tip sum';
+  document.querySelector('.last .words').append(p, a);
+}
 
 loadFace().then(() => {
   heightOf = heights();

@@ -129,3 +129,6 @@ a[href^="mailto:"] { overflow-wrap: anywhere; min-width: 0; max-width: 100%; }
   .home .foot small { max-width: 44rem; font-size: 1rem; }
 }
 .screens .screen { grid-column: auto; justify-self: stretch; margin: 0; }
+
+.tip { display: inline-flex; align-items: center; min-height: 44px; margin-top: 1rem; padding: .4rem 1.25rem; border-radius: 10px;
+  background: var(--ink); color: var(--paper); font-weight: 700; text-decoration: none; }

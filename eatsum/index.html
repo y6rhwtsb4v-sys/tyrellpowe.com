@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Eat Sum: one big number</title>
+<meta name="description" content="A calorie counter for iPhone that is one big number: what you can still eat today.">
+<link rel="canonical" href="https://tyrellpowe.com/eatsum/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tyrellpowe.com/eatsum/">
+<meta property="og:title" content="Eat Sum: one big number">
+<meta property="og:description" content="A calorie counter for iPhone that is one big number: what you can still eat today.">
+<meta property="og:image" content="https://tyrellpowe.com/eatsum/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Eat Sum: one big number">
+<meta name="twitter:description" content="A calorie counter for iPhone that is one big number: what you can still eat today.">
+<meta name="twitter:image" content="https://tyrellpowe.com/eatsum/og.png">
+<meta name="theme-color" content="#1029c9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1c36de" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preload" href="anybody.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="eatsum.css">
+<script src="eatsum.js" defer></script>
+</head>
+<body class="home">
+<header class="hero" id="hero">
+<h1 class="name">Eat Sum</h1>
+
+<div class="stage" id="stage"><div class="num" id="num" aria-hidden="true">2000</div></div>
+<p class="caption"><span class="sr" id="spoken-number">2,000 </span><span id="caption">calories left</span></p>
+<dl class="sum">
+<div><dt>goal</dt><dd>2,000</dd></div>
+<div><dt>burned</dt><dd id="burned">+ 0</dd></div>
+<div><dt>eaten</dt><dd id="eaten">− 0</dd></div>
+</dl>
+
+<p class="what">A calorie counter that’s one big number.</p>
+<p class="where" id="where">Coming to iPhone.</p>
+
+<noscript>
+<p class="day">An example day with a goal of 2,000: 2 eggs 155, toast 64, butter 102 and a coffee 2 leave 1,677. A burrito, 460, leaves 1,217. Spaghetti with meat sauce, 670, leaves 547. Apple Watch adds back an example 512, which makes 1,059. Then 4 slices of pizza, 1,138, is 79 calories over goal.</p>
+</noscript>
+
+<div class="play" id="play" hidden>
+<div class="chips" role="group" aria-label="Tap what you ate">
+<button type="button" class="chip" data-name="2 eggs" data-kcal="155"><span>2 eggs</span> <b>155<span class="sr"> calories</span></b></button>
+<button type="button" class="chip" data-name="toast" data-kcal="64"><span>toast</span> <b>64<span class="sr"> calories</span></b></button>
+<button type="button" class="chip" data-name="butter" data-kcal="102"><span>butter</span> <b>102<span class="sr"> calories</span></b></button>
+<button type="button" class="chip" data-name="a coffee" data-kcal="2"><span>a coffee</span> <b>2<span class="sr"> calories</span></b></button>
+<button type="button" class="chip" data-name="a banana" data-kcal="105"><span>a banana</span> <b>105<span class="sr"> calories</span></b></button>
+<button type="button" class="chip" data-name="a burrito" data-kcal="460"><span>a burrito</span> <b>460<span class="sr"> calories</span></b></button>
+<button type="button" class="chip" data-name="spaghetti with meat sauce" data-kcal="670"><span>spaghetti with meat sauce</span> <b>670<span class="sr"> calories</span></b></button>
+<button type="button" class="chip" data-name="4 slices of pizza" data-kcal="1138"><span>4 slices of pizza</span> <b>1,138<span class="sr"> calories</span></b></button>
+<button type="button" class="chip watch" id="watch"><span>Apple Watch</span> <b>+ 512<span class="sr"> calories burned, an example</span></b></button>
+</div>
+<p class="hint">Tap a food. 512 is an example of a day’s burn.</p>
+<div class="log" id="log" hidden>
+<ul id="list" aria-label="On the list"></ul>
+<button type="button" class="again" id="again">Start the day over</button>
+</div>
+</div>
+<p class="sr" role="status" id="status"></p>
+</header>
+
+<main>
+<section class="part">
+<h2>Apple Watch, through Apple Health.</h2>
+<div class="words">
+<p>Connect Apple Health and the active calories your watch records are added back to your number.</p>
+<p>The app only reads. It never writes to Health.</p>
+</div>
+<picture class="screen">
+<source srcset="screens/day-dark.webp" media="(prefers-color-scheme: dark)">
+<img src="screens/day-light.webp" width="786" height="586" loading="lazy" decoding="async" alt="The app showing 1059 calories left: 2,000 goal, plus 512 burned, minus 1,453 eaten.">
+</picture>
+</section>
+
+<section class="part">
+<h2>Type “320 burrito”, or say the whole meal.</h2>
+<div class="words">
+<p>A number and a name is enough.</p>
+<p>Or type a whole meal, or dictate it with the keyboard, and each food is looked up for you.</p>
+</div>
+<div class="screens">
+<picture class="screen">
+<source srcset="screens/type-dark.webp" media="(prefers-color-scheme: dark)">
+<img src="screens/type-light.webp" width="786" height="496" loading="lazy" decoding="async" alt="The food box with 320 burrito typed in, offering to add burrito as 320 calories.">
+</picture>
+<picture class="screen">
+<source srcset="screens/meal-dark.webp" media="(prefers-color-scheme: dark)">
+<img src="screens/meal-light.webp" width="786" height="906" loading="lazy" decoding="async" alt="Whole meal: 2 eggs 155, toast 64, butter 102 and a coffee 2, ready to add as 323 calories.">
+</picture>
+</div>
+</section>
+
+<section class="part">
+<h2>Scan a barcode or a label.</h2>
+<div class="words">
+<p>Barcodes are looked up at Open Food Facts, over the internet.</p>
+<p>Labels are read on your iPhone, and you can check each number against the picture.</p>
+</div>
+<picture class="screen">
+<source srcset="screens/label-dark.webp" media="(prefers-color-scheme: dark)">
+<img src="screens/label-light.webp" width="786" height="722" loading="lazy" decoding="async" alt="A nutrition label read as 99 calories a serving, asking you to check a number against the picture.">
+</picture>
+</section>
+
+<section class="part">
+<h2>A screenshot of any fitness app.</h2>
+<div class="words">
+<p>Pick the screenshot and the burned calories are read on your iPhone.</p>
+<p>If a number is wrong, change it before you subtract it.</p>
+</div>
+<picture class="screen">
+<source srcset="screens/reading-dark.webp" media="(prefers-color-scheme: dark)">
+<img src="screens/reading-light.webp" width="786" height="586" loading="lazy" decoding="async" alt="A screenshot line that says Active Calories 512, read as 512 active calories for the whole day.">
+</picture>
+</section>
+
+<section class="part">
+<h2>Where every number comes from.</h2>
+<div class="words">
+<p>8,789 foods from the USDA list are inside the app.</p>
+<p>Every number is one you typed, one read from your picture, one from a named source, or one worked out from those.</p>
+</div>
+<picture class="screen">
+<source srcset="screens/portion-dark.webp" media="(prefers-color-scheme: dark)">
+<img src="screens/portion-light.webp" width="786" height="914" loading="lazy" decoding="async" alt="Bananas, raw: 105 calories for a medium one, with its USDA food number.">
+</picture>
+</section>
+
+<section class="part last">
+<h2>No ads,<br> no account,<br> no subscription.</h2>
+<div class="words">
+<p>The log stays on your iPhone.</p>
+<p>It’s free, with no in-app purchases.</p>
+</div>
+<p class="sign"><span>Eat sum.</span> <span>Burn sum.</span></p>
+</section>
+</main>
+
+<footer class="foot">
+<nav aria-label="Eat Sum"><a href="support.html">Support</a><a href="privacy.html">Privacy</a><a href="mailto:official@tyrellpowe.com">official@tyrellpowe.com</a></nav>
+<p><a class="made" href="https://tyrellpowe.com/">Made by Tyrell Powe</a></p>
+<small>Calorie figures are estimates, not medical advice.<br>Apple Watch, Apple Health and iPhone are trademarks of Apple Inc.</small>
+</footer>
+</body>
+</html>

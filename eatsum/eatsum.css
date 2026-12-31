@@ -1,0 +1,120 @@
+/* Eat Sum: one ink, white, and red only when the day is over the goal. */
+@font-face { font-family: "NNC Number"; src: url(anybody.woff2) format("woff2"); font-weight: 100 900; font-stretch: 50% 150%; font-display: block; }
+
+:root {
+  color-scheme: light dark;
+  --paper: #ffffff; --ink: #1029c9; --ink-2: #5567da; --rule: #cfd4f4;
+  --block: #1029c9; --on: #ffffff; --on-2: #c8d0fa; --on-rule: #4a5ee0; --red: #cf1f10;
+  --edge: clamp(1.25rem, 5vw, 5rem);
+}
+@media (prefers-color-scheme: dark) {
+  :root { --paper: #080b1c; --ink: #cdd5ff; --ink-2: #939fe6; --rule: #262f5e;
+    --block: #1c36de; --on-2: #ccd4ff; --on-rule: #4d63ee; --red: #c9281a; }
+}
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body { margin: 0; background: var(--paper); color: var(--ink);
+  font: 1.0625rem/1.5 -apple-system, BlinkMacSystemFont, system-ui, "Segoe UI", Roboto, sans-serif;
+  overflow-wrap: break-word; -webkit-font-smoothing: antialiased; }
+h1, h2, h3, p, ul, figure { margin: 0; }
+a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: .2em; }
+a:hover { text-decoration-thickness: 2px; }
+a[href^="mailto:"] { overflow-wrap: anywhere; min-width: 0; max-width: 100%; }
+:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* The name, drawn as the sister of the number. */
+.name { font-family: "NNC Number", system-ui, sans-serif; font-weight: 900; font-variation-settings: "wdth" 150, "wght" 900;
+  letter-spacing: -.025em; line-height: 1; white-space: nowrap; text-decoration: none; }
+
+/* The last lines of every page. */
+.foot { padding: 3rem var(--edge) max(2.5rem, env(safe-area-inset-bottom)); border-top: 1px solid var(--rule); }
+.foot nav { display: flex; flex-wrap: wrap; column-gap: 2rem; font-weight: 600; }
+.foot nav a { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; }
+.foot small { display: block; max-width: 34rem; margin-top: .75rem; color: var(--ink-2); font-size: .875rem; line-height: 1.45; }
+
+/* ---------- privacy and support ---------- */
+.doc-head { background: var(--block); color: var(--on); padding: max(1rem, env(safe-area-inset-top)) var(--edge) 2.25rem; }
+.doc-head .name { display: inline-flex; align-items: center; min-height: 44px; font-size: 1.25rem; }
+.doc-head h1 { margin-top: 3.5rem; font-size: min(clamp(2.5rem, 9vw, 4.5rem), 17vw); line-height: 1.02; letter-spacing: -.035em; }
+.doc-head p { margin-top: .5rem; color: var(--on-2); }
+.doc { max-width: calc(36rem + 2 * var(--edge)); padding: 1.25rem var(--edge) 4rem; }
+.doc h2 { margin-top: 2rem; padding-top: 1.25rem; border-top: 1px solid var(--rule); font-size: 1.25rem; line-height: 1.3; letter-spacing: -.01em; }
+.doc h2:first-child { margin-top: 0; padding-top: 0; border-top: 0; }
+.doc p { margin-top: .4rem; }
+.doc .small { margin-top: 2.5rem; font-size: .9rem; color: var(--ink-2); }
+.foot .made { display: inline-flex; align-items: center; min-height: 44px; margin-top: .75rem; }
+
+/* ---------- the first screen ---------- */
+.hero { --on-2b: var(--on-2); display: flex; flex-direction: column; min-height: 100vh; min-height: 100svh;
+  padding: max(.75rem, env(safe-area-inset-top)) var(--edge) max(2rem, env(safe-area-inset-bottom));
+  background: var(--block); color: var(--on); transition: background-color .3s; }
+.hero.over { background: var(--red); --on-2: #ffe3df; --on-rule: #e8786b; }
+.hero h1 { font-size: 1.25rem; line-height: 44px; }
+.stage { display: flex; align-items: flex-end; margin-top: clamp(.75rem, 3vh, 2rem); }
+/* Before the script (or without it) the figures are set to the width by their own proportions. */
+.num { display: block; width: 100%; position: relative; font-family: "NNC Number", system-ui, sans-serif; font-weight: 900;
+  font-variation-settings: "wdth" 150, "wght" 900; font-size: calc((100vw - 2 * var(--edge)) / 4.05); line-height: .72; white-space: nowrap; }
+.num span { font-family: "NNC Number", system-ui, sans-serif; font-weight: 900; line-height: 1; white-space: nowrap; display: block;
+  position: relative; width: max-content; margin-left: -.012em; }
+.caption { margin-top: .6rem; font-size: clamp(1.15rem, 1.7vw, 1.75rem); font-weight: 650; line-height: 1.25; }
+.sum { display: flex; flex-wrap: wrap; column-gap: 2rem; row-gap: .25rem; margin: .75rem 0 0; padding-top: .6rem; border-top: 1.5px solid var(--on-rule); }
+.sum div { display: flex; flex-direction: column-reverse; justify-content: flex-end; }
+.sum dt { font-size: .85rem; line-height: 1.3; color: var(--on-2); }
+.sum dd { margin: 0; font-weight: 650; line-height: 1.3; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.what { margin-top: 1rem; font-size: clamp(1.125rem, 2vw, 1.75rem); font-weight: 700; line-height: 1.25; letter-spacing: -.01em; }
+.where { font-size: clamp(1.125rem, 2vw, 1.75rem); line-height: 1.3; color: var(--on-2); }
+.where a { display: inline-flex; align-items: center; min-height: 44px; color: var(--on); font-weight: 700; }
+.day { max-width: 36rem; margin-top: 1.5rem; }
+
+.play { margin-top: 1rem; }
+.chips { display: flex; flex-wrap: wrap; gap: .5rem; max-width: 62rem; }
+.chip, .again { font: inherit; cursor: pointer; touch-action: manipulation; min-height: 44px; border-radius: 10px; }
+.chip { flex: 1 1 auto; display: flex; justify-content: space-between; align-items: center; column-gap: .75rem; padding: .4rem .8rem;
+  border: 1.5px solid var(--on-rule); background: transparent; color: var(--on); font-weight: 600; font-size: .95rem; line-height: 1.25; text-align: left; }
+.chip b { font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.chip.watch { background: #fff; border-color: #fff; color: #1029c9; }
+@media (hover: hover) { .chip:not([aria-disabled="true"]):hover { border-color: var(--on); } }
+.chip:active { background: #fff; border-color: #fff; color: #1029c9; }
+.chip[aria-disabled="true"] { background: transparent; border-color: var(--on-rule); border-style: dashed; color: var(--on-2); cursor: default; }
+.hint { margin-top: .75rem; font-size: .875rem; line-height: 1.4; color: var(--on-2); }
+.log { max-width: 36rem; margin-top: 1rem; }
+.log ul { list-style: none; padding: 0; }
+.log li { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding: .55rem 0; border-top: 1.5px solid var(--on-rule); }
+.log li b { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.again { margin-top: .75rem; padding: .4rem 1rem; border: 0; background: #fff; color: #1029c9; font-weight: 700; }
+.hero.over .again { color: #cf1f10; }
+
+/* ---------- what else it does ---------- */
+.part { display: grid; grid-template-columns: minmax(0, 1fr); row-gap: 1.5rem; padding: clamp(4.5rem, 11vw, 10rem) var(--edge); }
+.part + .part { border-top: 1px solid var(--rule); }
+.part h2 { max-width: 15em; font-size: min(clamp(2.25rem, 6.2vw, 5.75rem), 13vw); line-height: 1.02; letter-spacing: -.035em; text-wrap: balance; }
+.words { max-width: 30rem; font-size: clamp(1.125rem, 1.5vw, 1.375rem); line-height: 1.45; }
+.words p + p { margin-top: .6em; }
+.screen { display: block; width: 100%; max-width: 27rem; }
+.screen img { display: block; width: 100%; height: auto; border: 1px solid var(--rule); border-radius: 22px; }
+.screens { display: grid; gap: 1rem; max-width: 27rem; }
+.screens, .part > .screen { margin-top: 1rem; }
+@media (min-width: 56rem) {
+  .part { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); column-gap: 4rem; row-gap: 3.5rem; align-items: start; }
+  .part h2 { grid-column: 1 / -1; }
+  .screen, .screens { grid-column: 2; max-width: 32rem; }
+  .part > .screen, .screens { margin-top: 0; }
+}
+.last h2 { max-width: 11em; font-size: min(clamp(2.5rem, 8vw, 7.5rem), 13vw); }
+.sign { grid-column: 1 / -1; margin-top: 3rem; font-size: min(clamp(2rem, 5vw, 4.5rem), 11vw); font-weight: 800; letter-spacing: -.03em; line-height: 1.05; }
+.home .foot { border-top: 1px solid var(--rule); }
+
+/* Short phones: the foods stay on the first screen. */
+@media (max-height: 700px) and (max-width: 500px) {
+  .stage { margin-top: .25rem; }
+  .what, .where { font-size: 1rem; }
+  .what { margin-top: .6rem; }
+  .play { margin-top: .6rem; }
+  .chips { gap: .375rem; }
+  .chip { font-size: .875rem; padding-inline: .65rem; }
+}
+@media (prefers-reduced-motion: reduce) { .hero { transition: none; } }
+@media (forced-colors: active) { .chip, .again { border: 1px solid ButtonText; } }
+.sign span { display: inline-block; }

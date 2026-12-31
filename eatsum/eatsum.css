@@ -103,7 +103,8 @@ a[href^="mailto:"] { overflow-wrap: anywhere; min-width: 0; max-width: 100%; }
   .part > .screen, .screens { margin-top: 0; }
 }
 .last h2 { max-width: 11em; font-size: min(clamp(2.5rem, 8vw, 7.5rem), 13vw); }
-.sign { grid-column: 1 / -1; margin-top: 3rem; font-size: min(clamp(2rem, 5vw, 4.5rem), 11vw); font-weight: 800; letter-spacing: -.03em; line-height: 1.05; }
+.sign { grid-column: 1 / -1; width: 100%; max-width: 900px; margin-top: 3rem; }
+.sign svg { display: block; width: 100%; height: auto; }
 .home .foot { border-top: 1px solid var(--rule); }
 
 /* Short phones: the foods stay on the first screen. */
@@ -117,4 +118,14 @@ a[href^="mailto:"] { overflow-wrap: anywhere; min-width: 0; max-width: 100%; }
 }
 @media (prefers-reduced-motion: reduce) { .hero { transition: none; } }
 @media (forced-colors: active) { .chip, .again { border: 1px solid ButtonText; } }
-.sign span { display: inline-block; }
+
+/* The day header is all ink: a pale border would read as a stray line. */
+.screen.ink img { border: 0; }
+@media (min-width: 64rem) {
+  .part { grid-template-columns: minmax(0, 1fr) 460px; }
+  .words { font-size: 1.25rem; line-height: 1.5; }
+  .screen, .screens { justify-self: end; width: 460px; max-width: 100%; }
+  .home .foot nav, .home .foot .made { font-size: 1.25rem; }
+  .home .foot small { max-width: 44rem; font-size: 1rem; }
+}
+.screens .screen { grid-column: auto; justify-self: stretch; margin: 0; }
